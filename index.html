@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidepool Signal Desk — Solana liquidity, read like weather</title>
+<meta name="description" content="Explained Solana liquidity signals, pool fragility, ecosystem breadth, a read-only wallet lens and a media studio. Data by CoinGecko API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230a2027'/%3E%3Cpath d='M4 19c4-4 8-4 12 0s8 4 12 0' stroke='%2335d0ba' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 13c3.4-3.4 6.6-3.4 10 0s6.6 3.4 10 0' stroke='%23f2b04e' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="brand" href="#top" aria-label="Tidepool Signal Desk">
+      <svg viewBox="0 0 32 32" class="brand-mark" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0d2830"/><path d="M4 20c4-4 8-4 12 0s8 4 12 0" stroke="#35d0ba" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M6 13.5c3.4-3.4 6.6-3.4 10 0s6.6 3.4 10 0" stroke="#f2b04e" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      <span class="brand-word">Tidepool<em>Signal Desk</em></span>
+    </a>
+    <nav class="mast-nav" aria-label="Sections">
+      <a href="#signals">Signals</a><a href="#weather">Weather Map</a><a href="#fragility">Fragility</a>
+      <a href="#breadth">Breadth</a><a href="#wallet">Wallet Lens</a><a href="#studio" class="nav-cta">Media Studio</a>
+    </nav>
+  </div>
+  <div class="ticker" id="ticker" aria-label="Snapshot summary"></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Solana liquidity intelligence · Long Tail hackathon</p>
+      <h1>Dashboards give you<br>500 numbers.<br><span class="tide">We tell you where<br>the water is.</span></h1>
+      <p class="dek" id="hero-dek">Loading the snapshot…</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#signals">Read today's signals</a>
+        <a class="btn btn-ghost" href="#studio">Publish the brief</a>
+      </div>
+      <p class="snapshot-note" id="snapshot-note"></p>
+    </div>
+    <aside class="hero-brief" id="hero-brief" aria-label="Today at a glance"></aside>
+  </section>
+
+  <section id="signals" class="section">
+    <div class="section-head">
+      <p class="sec-no">01</p>
+      <div><h2>The Signal Queue</h2>
+      <p class="sec-dek">Anomalies ranked by a capped, published score — magnitude, market relevance, evidence, novelty. Open any signal and the desk shows its working: raw numbers, score components, and links to verify on-chain.</p></div>
+    </div>
+    <div class="signals-grid">
+      <ol class="signal-list" id="signal-list"></ol>
+      <aside class="evidence" id="evidence" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="weather" class="section">
+    <div class="section-head">
+      <p class="sec-no">02</p>
+      <div><h2>Liquidity Weather Map</h2>
+      <p class="sec-dek">Every sampled pool plotted by the water it holds against how hard that water was stirred in 24 hours. Deep and calm sits bottom-right. The rapids are top-left. Bubble size is 24h volume; colour is fragility.</p></div>
+    </div>
+    <div class="panel weather-panel">
+      <div id="weather-chart"></div>
+      <div class="legend" id="weather-legend"></div>
+    </div>
+    <div class="dex-grid" id="dex-grid"></div>
+  </section>
+
+  <section id="fragility" class="section">
+    <div class="section-head">
+      <p class="sec-no">03</p>
+      <div><h2>Pool Fragility</h2>
+      <p class="sec-dek">A 0–100 structure score from reserve depth, turnover stress, age, trader breadth and price whiplash — log scales, hard caps, every component openable. Fragile describes the market's plumbing at snapshot time. It is never a safety verdict.</p></div>
+    </div>
+    <div class="frag-controls">
+      <div class="chip-row" id="frag-filters" role="group" aria-label="Filter by band"></div>
+      <label class="search"><span>Search pools</span><input id="frag-search" type="search" placeholder="SOL, Orca, pump…"></label>
+    </div>
+    <div class="panel table-panel"><div id="frag-table"></div></div>
+  </section>
+
+  <section id="breadth" class="section">
+    <div class="section-head">
+      <p class="sec-no">04</p>
+      <div><h2>Ecosystem Breadth &amp; Narrative Weather</h2>
+      <p class="sec-dek">Is the market moving, or are three large tokens leaning on the scale? Breadth counts every non-stable Solana-ecosystem token equally; narrative bars are global CoinGecko categories — the weather system Solana trades inside.</p></div>
+    </div>
+    <div class="breadth-grid">
+      <div class="panel" id="breadth-panel"></div>
+      <div class="panel" id="narrative-panel"></div>
+    </div>
+    <div class="panel" id="distribution-panel"></div>
+  </section>
+
+  <section id="funnel" class="section">
+    <div class="section-head">
+      <p class="sec-no">05</p>
+      <div><h2>The Birth Ward</h2>
+      <p class="sec-dek">The newest Solana pools GeckoTerminal returned, staged by whether a real market has formed yet. A snapshot of how thin the long tail starts — not a survival study, and labelled as such.</p></div>
+    </div>
+    <div class="funnel-grid">
+      <div class="panel" id="funnel-panel"></div>
+      <div class="panel" id="newborn-panel"></div>
+    </div>
+  </section>
+
+  <section id="wallet" class="section">
+    <div class="section-head">
+      <p class="sec-no">06</p>
+      <div><h2>Wallet Lens <span class="ro-badge">read-only</span></h2>
+      <p class="sec-dek">Paste any public Solana address. We read it live from public Solana RPC — balance, token accounts, current slot — then map its mints against this snapshot's pools to show where the exit doors are wide, thin, or missing. No connect, no signing, no keys, ever.</p></div>
+    </div>
+    <div class="panel wallet-panel">
+      <form id="wallet-form">
+        <label for="wallet-input">Public Solana address</label>
+        <div class="wallet-row">
+          <input id="wallet-input" spellcheck="false" autocomplete="off" placeholder="e.g. Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE">
+          <button class="btn btn-primary" type="submit">Read account</button>
+          <button class="btn btn-ghost" type="button" id="wallet-example">Use example</button>
+        </div>
+        <p class="fineprint" id="wallet-example-note"></p>
+      </form>
+      <div id="wallet-result"></div>
+    </div>
+  </section>
+
+  <section id="studio" class="section">
+    <div class="section-head">
+      <p class="sec-no">07</p>
+      <div><h2>Media Studio</h2>
+      <p class="sec-dek">Analytics nobody shares might as well not exist. One click turns today's snapshot into a publishable daily brief, a thread draft, a visual card, and the underlying CSV/JSON — attribution and timestamp baked in.</p></div>
+    </div>
+    <div class="studio-grid">
+      <div class="panel studio-card-panel">
+        <div class="panel-head"><h3>Today's card</h3><button class="btn btn-small" id="download-card">Download PNG</button></div>
+        <canvas id="share-card" width="1200" height="675" aria-label="Shareable summary card"></canvas>
+        <div class="export-row">
+          <button class="btn btn-ghost btn-small" data-export="brief">Daily brief .md</button>
+          <button class="btn btn-ghost btn-small" data-export="thread">Thread .txt</button>
+          <button class="btn btn-ghost btn-small" data-export="signals">Signals .csv</button>
+          <button class="btn btn-ghost btn-small" data-export="pools">Pools .csv</button>
+          <button class="btn btn-ghost btn-small" data-export="json">Snapshot .json</button>
+        </div>
+      </div>
+      <div class="panel studio-text-panel">
+        <div class="panel-head">
+          <div class="tab-row" role="tablist">
+            <button class="tab active" data-tab="brief" role="tab">Daily brief</button>
+            <button class="tab" data-tab="thread" role="tab">Thread draft</button>
+          </div>
+          <button class="btn btn-small" id="copy-studio">Copy</button>
+        </div>
+        <pre id="studio-output" tabindex="0"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="section">
+    <div class="section-head">
+      <p class="sec-no">08</p>
+      <div><h2>Method, in the open</h2>
+      <p class="sec-dek">Built snapshot-first for rate limits and for honesty: the demo you are reading runs entirely from one timestamped, keyless snapshot, so every number can be audited against the file in the repo.</p></div>
+    </div>
+    <div class="method-grid" id="method-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p><strong>Tidepool Signal Desk</strong> — built during the Superteam Long Tail hackathon, December 2026.</p>
+    <p class="attribution">Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko API</a> · Pool data via <a href="https://www.geckoterminal.com" target="_blank" rel="noreferrer">GeckoTerminal</a> · Wallet reads via public Solana RPC</p>
+    <p class="fineprint" id="footer-note">Research tooling, not financial advice. Fragility describes market structure at snapshot time, never whether a token is safe.</p>
+  </div>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

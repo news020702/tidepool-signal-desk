@@ -1,0 +1,225 @@
+{
+  "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+  "label": "Example public account — SOL / USDC on Orca, the deepest pool in this snapshot. Not a personal wallet.",
+  "captured_at": "2026-12-11T05:37:40.183Z",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "slot": 480087466,
+  "lamports": 10756226109,
+  "accounts": [
+    {
+      "mint": "EbjQNjHYC4LuFzRtFCVGek1M7VMxCm4kMDHYcNW6RhCc",
+      "amount": 200,
+      "decimals": 9
+    },
+    {
+      "mint": "FrEeWJreTHUyPgdJ3DWrdRg6X8qogF5zG5qdxMCgXtTy",
+      "amount": 1,
+      "decimals": 4
+    },
+    {
+      "mint": "7mSU5ZJsYsm3CPf2gzfYAWXE6CghFw86k7vjkpsYznzP",
+      "amount": 1,
+      "decimals": 6
+    },
+    {
+      "mint": "FUQJhjHaavGUR1YybgSLaPd6EmyYQb3VHh51jyXocDHe",
+      "amount": 200,
+      "decimals": 9
+    },
+    {
+      "mint": "2wZHr8wo4mVscxmDXuaFtkHbNAq1kY5wcF9ZA1DFvnHM",
+      "amount": 1,
+      "decimals": 0
+    },
+    {
+      "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "amount": 0.103476,
+      "decimals": 6
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "amount": 1641618.915932,
+      "decimals": 6
+    },
+    {
+      "mint": "B598mEzN4gWPZN2d7xcPQ45itu4YYyLQJ22nb1mCMJ7T",
+      "amount": 2,
+      "decimals": 6
+    },
+    {
+      "mint": "4yibHttjEA1WTt3akHRcMr7qQsFYFRNwBupirYpZQGXz",
+      "amount": 5640129507349,
+      "decimals": 2
+    },
+    {
+      "mint": "C2a5TmcpgM6LAVf6NoaCptnsqJQHgQ3gFhAJFBLgpump",
+      "amount": 50000,
+      "decimals": 6
+    },
+    {
+      "mint": "FVAetXENCF5ZWk4MVc2RQAxh8JbLcC4Vmq1iFYYZGmge",
+      "amount": 52874763838331310,
+      "decimals": 1
+    },
+    {
+      "mint": "8JaibGAB3S6mUfgairHPnShFU29ujEmZTCNtzxRUpump",
+      "amount": 12358,
+      "decimals": 6
+    },
+    {
+      "mint": "61RNhvkkaDzXssJP4UpcjaeQv32Z4xeWvoVLYvfBDoce",
+      "amount": 9348213957387,
+      "decimals": 1
+    },
+    {
+      "mint": "EGMc4ZTV5jedzDXUpsgXwW8qPRgXzqL4zZRqsN82srho",
+      "amount": 215582388677109.9,
+      "decimals": 2
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "amount": 0.16077,
+      "decimals": 6
+    },
+    {
+      "mint": "6zoshtkmyX4kRFg3p152yV2bPssxeYdNvW3c6EVCE4UP",
+      "amount": 1,
+      "decimals": 6
+    },
+    {
+      "mint": "5hrT5zyNe9NDG3C1AvuxT3oAfhKNM6uSNQ3fRsxXpump",
+      "amount": 1263.745856,
+      "decimals": 6
+    },
+    {
+      "mint": "BYdxrskh1HfVfvAd8a9aAjoLAU6Bo97AgN56gDwqpump",
+      "amount": 528,
+      "decimals": 6
+    },
+    {
+      "mint": "8sSjqAr6meCEjrX2G4CDojTAukxciuLz9xSYN4Y6iPEy",
+      "amount": 100,
+      "decimals": 4
+    },
+    {
+      "mint": "EaCU2uXUMYsbKFjEvS4EtiAptcEUYWCrUgBHAkocfZzi",
+      "amount": 70504,
+      "decimals": 9
+    },
+    {
+      "mint": "5RHV4cL6D9BijsC9Jhw6bTDysW4hgw3Sec8g7Z9UjzNd",
+      "amount": 10996137657937.94,
+      "decimals": 2
+    },
+    {
+      "mint": "79sUhhw3PJFfaMVZoLXaSYQeK1sQaVagYVtaEjDNoR67",
+      "amount": 99122119384875.6,
+      "decimals": 2
+    },
+    {
+      "mint": "78sbodGKFxCesckpZ5vtNqJTYWcJvMnTFtpsKVynJG9E",
+      "amount": 50043357211549.63,
+      "decimals": 3
+    },
+    {
+      "mint": "GLXkHLX4jiVRAYBVwx2UAvKRBu2YDCQudNiR3k9q9THH",
+      "amount": 2,
+      "decimals": 6
+    },
+    {
+      "mint": "BnaQtkz3TkLbPUvE6kDjPeDwY8m9B1Ys4159HMx6fngy",
+      "amount": 0.000002,
+      "decimals": 6
+    },
+    {
+      "mint": "M3Gac5vej8B4Fzuama5FJ1iGafvgKFj9DzQvkyVpump",
+      "amount": 2,
+      "decimals": 6
+    },
+    {
+      "mint": "6xbPNG5m1PPJh8ts9B9zxeqgjkjkgdbxxJp8gJqpsEFK",
+      "amount": 1000,
+      "decimals": 8
+    },
+    {
+      "mint": "FbKRaqBzupLry3V7QujpNghwrHgxutB4MY11M8aeyVa1",
+      "amount": 6,
+      "decimals": 0
+    },
+    {
+      "mint": "C3SLmeoF4piP7GbARsGCpTkUsLp3D1nfLe3YFL7VzXfh",
+      "amount": 45702542777949.24,
+      "decimals": 2
+    },
+    {
+      "mint": "6XVz7BhrCJUsdhaLuweeWo5xYCfdw83EBMLvnyUEPqjL",
+      "amount": 1,
+      "decimals": 0
+    },
+    {
+      "mint": "CTLKeSQGNyzVbjHfMKVSUcL86sfHd9yWPWkVZHdDmoon",
+      "amount": 171286.919033,
+      "decimals": 6
+    },
+    {
+      "mint": "MeTwNz4RedLKs4cZHuRqXR8mW7xxCsLD8rKwHkNpump",
+      "amount": 20507883.5,
+      "decimals": 6
+    },
+    {
+      "mint": "E5BCxeyFybFoG8waFAPJbcfuS1Pis2wowbCdz3hJpump",
+      "amount": 1000,
+      "decimals": 6
+    },
+    {
+      "mint": "6EwSMWgGXmAwjesegXfKrxxMv7CXNpUPeaDAHuZZis59",
+      "amount": 10,
+      "decimals": 9
+    },
+    {
+      "mint": "So11111111111111111111111111111111111111112",
+      "amount": 215851.233888772,
+      "decimals": 9
+    },
+    {
+      "mint": "7F8T47aUs4chcBZC9Fa5zXwc2pbcUauVqbBUyQ7ipump",
+      "amount": 1500,
+      "decimals": 6
+    },
+    {
+      "mint": "7HmbYkLVFFQKBGahNwDhbDpuouizBuGPtE3uT9kghv62",
+      "amount": 275.63226,
+      "decimals": 9
+    },
+    {
+      "mint": "E5a3XHVfyUn3bePxuucsS79SCvdn352xwRWdbR1MNyjT",
+      "amount": 1450.180216,
+      "decimals": 9
+    },
+    {
+      "mint": "55MVeVsyMEE13UF8izeC35KF8F7ivVv7UjpCdf2kz32N",
+      "amount": 1,
+      "decimals": 9
+    },
+    {
+      "mint": "6yTVkcXLpRvNG4JtL1gFWHiooY5D1WYudfY69sgK8eZ4",
+      "amount": 1,
+      "decimals": 8
+    },
+    {
+      "mint": "7o7PiVgSyjhdkCLv5Xrp2CAprXiQ1hbfZJ6TWaTppump",
+      "amount": 100,
+      "decimals": 6
+    },
+    {
+      "mint": "EyzgnBfHGe9hh169B8993muBVcoeURCnSgPbddBeSybo",
+      "amount": 9000,
+      "decimals": 6
+    },
+    {
+      "mint": "7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1",
+      "amount": 768000,
+      "decimals": 2
+    }
+  ]
+}

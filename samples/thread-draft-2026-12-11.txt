@@ -1,0 +1,39 @@
+— Post 1 —
+Solana liquidity, read like weather. 🌊
+
+A red tide: almost everything fell, and the shallow pools felt it first.
+
+SOL -5.06% in 24h, but only 10.1% of tracked Solana tokens rose. The median token: -3.49%. A thread on where the water actually is 🧵
+
+— Post 2 —
+1/ TENEO / SOL on PumpSwap traded $40.54M in 24h. The pool now reports $0.30 of reserve.
+
+24h volume: $40.54M · Reserve at snapshot: $0.30 · Unique traders 24h: 1,794
+
+— Post 3 —
+2/ DAC / SOL on PumpSwap traded $30.96M in 24h. The pool now reports $0.02 of reserve.
+
+24h volume: $30.96M · Reserve at snapshot: $0.02 · Unique traders 24h: 2,025
+
+— Post 4 —
+3/ Only 10.1% of Solana tokens rose in 24h — the median token did -3.49%, SOL did -5.06%.
+
+Universe: 208 non-stable Solana tokens · Advancers / decliners: 21 / 165 · Median 24h: -3.49%
+
+— Post 5 —
+4/ SOL / USDC on Humidifi turned its entire reserve over 329.7 times in 24 hours.
+
+Turnover 24h: 329.74× reserve · 24h volume: $31.86M · Reserve: $96.6k
+
+— Post 6 —
+5/ UOF / SOL on PumpSwap turned its entire reserve over 139.8 times in 24 hours.
+
+Turnover 24h: 139.82× reserve · 24h volume: $23.47M · Reserve: $167.8k
+
+— Post 7 —
+The map matters as much as the moves: Orca holds 31.7% of sampled DEX reserve ($36.50M), while the fastest water churns elsewhere. Depth and activity are not the same address.
+
+— Post 8 —
+Every number here is a timestamped snapshot (Fri, 11 Dec 2026 05:31:54 UTC), scored in the open with capped, log-scale components. Fragility ≠ scam label. Not financial advice.
+
+Data by CoinGecko API · pools via GeckoTerminal
