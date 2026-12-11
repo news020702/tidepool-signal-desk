@@ -4,7 +4,7 @@
 
 Dashboards give you 500 numbers. Tidepool tells you **where the water is**: which Solana pools drained under heavy volume, which ones are being stirred far beyond their depth, whether the market is really moving or three large tokens are leaning on the scale, how narratives are rotating — and then it publishes the daily brief, thread, card and data files for you.
 
-> **Live demo:** _added at submission_ · **Video demo (≤3 min):** _added at submission_
+> **Live demo:** https://news020702.github.io/tidepool-signal-desk/ · **Video demo (≤3 min):** _coming before the 15 December 2026 deadline_
 >
 > Built from scratch during the Superteam **Long Tail: Analytics, Data & Media with CoinGecko Data** hackathon (build window 1–15 December 2026; this project started **11 December 2026**). Original code and design, developed with AI assistance; the submission is owned and operated by a real person. Every number in the demo comes from one timestamped, keyless API snapshot committed in this repo — nothing is fabricated, and there is no API key anywhere in this codebase.
 
