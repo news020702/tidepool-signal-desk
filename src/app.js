@@ -6,6 +6,7 @@
  * call, read-only against public Solana RPC, and only when asked.
  */
 import { money, stamp, headline, makeBrief, makeThread, signalsCsv, poolsCsv } from "./brief.mjs";
+import { readWalletLive } from "./wallet.mjs";
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -13,7 +14,6 @@ const pctFmt = (v, d = 1) => v === null || v === undefined ? "—" : `${v > 0 ? 
 const cls = (v) => v > 0 ? "up" : v < 0 ? "down" : "muted";
 const BAND_COLORS = { Deep: "#35d0ba", Working: "#7fd8b4", Thin: "#f2b04e", Brittle: "#ff6f5e" };
 const turnFmt = (v) => v === null || v === undefined ? "∞" : v > 10000 ? ">10,000×" : v > 100 ? `${Math.round(v).toLocaleString("en-US")}×` : `${v}×`;
-const SOLANA_RPC = "https://api.mainnet-beta.solana.com";
 
 let S = null;
 
@@ -327,18 +327,8 @@ function renderFunnel() {
 
 /* ---------- wallet lens ---------- */
 
-async function rpc(method, params) {
-  const res = await fetch(SOLANA_RPC, {
-    method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-  });
-  const json = await res.json();
-  if (json.error) throw new Error(json.error.message || method);
-  return json.result;
-}
-
 function renderWallet() {
-  $("#wallet-example-note").textContent = S.example_account.label + " Live read via public Solana RPC; holdings are priced only where this snapshot maps the mint.";
+  $("#wallet-example-note").textContent = S.example_account.label + " Live read through a keyless provider chain; holdings are priced only where this snapshot maps the mint.";
   $("#wallet-example").addEventListener("click", () => {
     $("#wallet-input").value = S.example_account.address;
     readWallet(S.example_account.address);
@@ -355,30 +345,21 @@ async function readWallet(address) {
     out.innerHTML = `<div class="notice"><b>That is not a Solana address.</b> Paste a public base58 address, 32–44 characters. Never paste a seed phrase or private key anywhere — including here.</div>`;
     return;
   }
-  out.innerHTML = `<p class="muted mono" style="margin-top:20px">Reading ${esc(address.slice(0, 8))}… from public Solana RPC…</p>`;
+  out.innerHTML = `<p class="muted mono" style="margin-top:20px">Reading ${esc(address.slice(0, 8))}… live from Solana mainnet…</p>`;
   try {
-    const [slot, balance, spl, t22] = await Promise.all([
-      rpc("getSlot", []),
-      rpc("getBalance", [address]),
-      rpc("getTokenAccountsByOwner", [address, { programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" }, { encoding: "jsonParsed" }]),
-      rpc("getTokenAccountsByOwner", [address, { programId: "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb" }, { encoding: "jsonParsed" }]).catch(() => ({ value: [] })),
-    ]);
-    const accounts = [...(spl.value || []), ...(t22.value || [])].map((v) => {
-      const info = v.account.data.parsed.info;
-      return { mint: info.mint, amount: Number(info.tokenAmount.uiAmount || 0) };
-    });
-    showWallet(address, slot, balance.value, accounts, "public Solana RPC, just now");
+    const read = await readWalletLive(address);
+    showWallet(address, read.slot, read.lamports, read.accounts, read.source);
   } catch (err) {
     if (address === S.example_account.address) {
       try {
         const c = await (await fetch("data/example-wallet.json")).json();
         showWallet(address, c.slot, c.lamports, c.accounts,
-          `RPC refused this browser — labelled fallback read captured ${stamp(c.captured_at)}`);
+          `Every live provider refused — labelled fallback read captured ${stamp(c.captured_at)}`);
         return;
       } catch { /* fall through to the notice */ }
     }
-    out.innerHTML = `<div class="notice"><b>Public RPC did not answer.</b> ${esc(String(err).slice(0, 160))}<br>
-      The snapshot side of Tidepool is unaffected. Try again in a moment, use the example account (it has a labelled fallback read), or point the app at your own RPC — see .env.example in the repo.</div>`;
+    out.innerHTML = `<div class="notice"><b>No keyless provider answered.</b> ${esc(String(err).slice(0, 420))}<br>
+      The snapshot side of Tidepool is unaffected. Try again in a moment, use the example account (it has a labelled fallback read), Public endpoints rate-limit and rotate nodes, so a retry in a minute usually lands.</div>`;
   }
 }
 
@@ -403,7 +384,7 @@ function showWallet(address, slot, lamports, accounts, sourceNote) {
   const fragileValue = priced.filter((h) => h.pool && h.pool.fragility >= 55).reduce((s, h) => s + h.value, 0);
   out.innerHTML = `
     <div class="wallet-stats">
-      <div class="gauge"><div class="g-label">Live slot</div><div class="g-value" style="font-size:1.2rem">${slot.toLocaleString("en-US")}</div><div class="g-sub">${esc(sourceNote)}</div></div>
+      <div class="gauge"><div class="g-label">Live slot</div><div class="g-value" style="font-size:1.2rem">${slot === null || slot === undefined ? "—" : slot.toLocaleString("en-US")}</div><div class="g-sub">${esc(sourceNote)}</div></div>
       <div class="gauge"><div class="g-label">SOL balance</div><div class="g-value">${solAmount.toLocaleString("en-US", { maximumFractionDigits: 4 })}</div><div class="g-sub">≈ ${money(solAmount * S.sol.price)} at snapshot SOL</div></div>
       <div class="gauge"><div class="g-label">Priced tokens</div><div class="g-value">${money(tokenValue)}</div><div class="g-sub">${priced.length} mints mapped to snapshot pools</div></div>
       <div class="gauge"><div class="g-label">Behind thin doors</div><div class="g-value ${fragileValue ? "down" : "up"}">${tokenValue ? ((fragileValue / tokenValue) * 100).toFixed(1) : "0"}%</div><div class="g-sub">of priced value in Thin/Brittle pools</div></div>
@@ -417,7 +398,7 @@ function showWallet(address, slot, lamports, accounts, sourceNote) {
       <td>${h.pool ? `${esc(h.pool.name)}<br><span class="muted">${esc(h.pool.dex_name)} · ${money(h.pool.reserve_usd)}</span>` : "—"}</td>
       <td>${h.pool ? `<span class="band ${h.pool.band}">${h.pool.band} ${h.pool.fragility}</span>` : "—"}</td>
     </tr>`).join("")}</tbody></table>` : `<div class="notice"><b>No priced holdings mapped.</b> This account's mints do not appear in the ${S.meta.counts.pools}-pool snapshot sample. That is a coverage statement, not a valuation.</div>`}
-    <p class="fineprint" style="margin-top:14px">Read-only: getSlot, getBalance, getTokenAccountsByOwner. Prices and fragility are from the ${esc(stamp(S.meta.snapshot_at))} snapshot, so values are indicative. Data by CoinGecko API · pools via GeckoTerminal · <a href="https://explorer.solana.com/address/${esc(address)}" target="_blank" rel="noreferrer">verify on Solana Explorer ↗</a></p>`;
+    <p class="fineprint" style="margin-top:14px">Read-only: getSlot, getBalance and getTokenAccountsByOwner over public RPC, with a keyless Jupiter holdings fallback; the source that answered is named above. Prices and fragility are from the ${esc(stamp(S.meta.snapshot_at))} snapshot, so values are indicative. Data by CoinGecko API · pools via GeckoTerminal · <a href="https://explorer.solana.com/address/${esc(address)}" target="_blank" rel="noreferrer">verify on Solana Explorer ↗</a></p>`;
 }
 
 /* ---------- media studio ---------- */
@@ -526,7 +507,7 @@ function renderMethod() {
     <article class="method-card"><h3>GeckoTerminal pools</h3>
       <p>On-chain layer: top, trending, new and highest-volume Solana pools plus Orca, Raydium, Raydium CLMM and Meteora samples — ${S.meta.counts.pools} unique pools, ${S.meta.counts.tokens_mapped} mints. The keyless API sorts only by volume or transactions, so depth is sampled per DEX and labelled a sample.</p></article>
     <article class="method-card"><h3>Solana, read-only</h3>
-      <p>Wallet Lens calls <code>getSlot</code>, <code>getBalance</code> and <code>getTokenAccountsByOwner</code> on public Solana RPC, then joins mints to snapshot pools. No wallet connection, no signing, no transaction has ever been sent by this app.</p></article>
+      <p>Wallet Lens calls <code>getSlot</code>, <code>getBalance</code> and <code>getTokenAccountsByOwner</code> (SPL + Token-2022) through a keyless provider chain — Pocket Network RPC first, Jupiter lite holdings behind it, then two more public RPCs — because the official public endpoint returns 403 to unrecognised browser origins. The provider that answered is printed next to the numbers, and mints are joined to snapshot pools. No wallet connection, no signing, no transaction has ever been sent by this app.</p></article>
     <article class="method-card"><h3>Scores with caps</h3>
       <ul><li>Reserve: log scale, $1k → $5M, 30 pts</li><li>Turnover stress: capped at 20×, 25 pts</li>
       <li>Age: 1 → 180 days, 15 pts</li><li>Trader breadth: 20 → 5,000, 15 pts</li>

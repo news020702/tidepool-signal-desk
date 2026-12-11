@@ -23,11 +23,11 @@ git clone <this-repo> && cd tidepool && npm start
 # → http://localhost:4173
 ```
 
-That serves the full app from the bundled snapshot in `data/snapshot.json`. It works offline except for Wallet Lens (live public RPC, with a labelled fallback) and web fonts (system fallbacks included).
+That serves the full app from the bundled snapshot in `data/snapshot.json`. It works offline except for Wallet Lens (live keyless provider chain, with a labelled fallback) and web fonts (system fallbacks included).
 
 **Deploy:** it is a plain static site. Point GitHub Pages, Netlify, Vercel or Cloudflare Pages at the repo root; there is nothing to build and no environment variable is required.
 
-**Optional configuration** is documented in [`.env.example`](.env.example) (no real keys): a CoinGecko Demo key only raises fetcher rate limits, and `SOLANA_RPC_URL` only swaps the public RPC. The demo needs neither.
+**Optional configuration** is documented in [`.env.example`](.env.example) (no real keys): a CoinGecko Demo key only raises fetcher rate limits, and `SOLANA_RPC_URL` only points the local example-wallet capture script at another RPC. The demo needs neither.
 
 ### Refresh the snapshot
 
@@ -49,7 +49,7 @@ node scripts/make-samples.mjs
 | **03 · Pool Fragility** | A 0–100 market-structure score for all 185 pools: reserve depth, turnover stress, age, trader breadth, price whiplash. Log scales, hard caps, every component openable per pool. Never a safety or scam verdict. |
 | **04 · Breadth & Narrative Weather** | 1h/24h/7d advancers, median and IQR returns, market-cap-weighted moves, the full return distribution, and global category rotation (AI, AI Agents, DePIN, Payments, RWA, DeFi, Solana Meme, Gaming, Liquid Staking, Infrastructure). |
 | **05 · The Birth Ward** | The newest pools staged by whether a real market has formed yet — median new-pool reserve was $1.3k in the bundled snapshot. |
-| **06 · Wallet Lens** | Paste any public Solana address; read it live from public RPC and map its mints to snapshot pools to see which exit doors are deep, thin or missing. Read-only, no connect, no signing. |
+| **06 · Wallet Lens** | Paste any public Solana address; read it live through a keyless RPC/holdings fallback chain and map its mints to snapshot pools to see which exit doors are deep, thin or missing. Read-only, no connect, no signing. |
 | **07 · Media Studio** | One click to a publishable daily brief (Markdown), thread draft, 1200×675 visual card (PNG), signals CSV, pools CSV and the full snapshot JSON — timestamp and attribution baked in. |
 | **08 · Method** | Sources, thresholds, sampling limits and caveats, in the open. |
 
@@ -88,10 +88,10 @@ Attribution — **Data by CoinGecko API** — appears in the hero, on every data
 Solana is not a logo on this project; it is the subject, the data and a live integration.
 
 1. **Solana on-chain market structure** is the entire analytics layer: 185 Solana DEX pools across 10 venues (Orca, Raydium, Raydium CLMM, Meteora, PumpSwap, Pump.fun and others), their reserves, turnover, trader counts, ages and fragility, plus the new-pool birth funnel that only makes sense on a chain where pools are born every minute.
-2. **Wallet Lens reads Solana mainnet live** from public RPC (`https://api.mainnet-beta.solana.com`): `getSlot`, `getBalance`, and `getTokenAccountsByOwner` for both the SPL Token and Token-2022 programs. It aggregates holdings by mint, prices the mints this snapshot maps, and reports what share of priced value sits behind Thin or Brittle exit doors — while listing unpriced mints honestly instead of calling them worthless.
+2. **Wallet Lens reads Solana mainnet live**, keyless, through a provider fallback chain (`src/wallet.mjs`): Pocket Network public RPC first — `getSlot`, `getBalance`, and `getTokenAccountsByOwner` for both the SPL Token and Token-2022 programs — then Jupiter lite holdings (native balance plus every token account, with the slot read from a light public RPC), then two more public RPCs. The chain exists because we measured the alternative: Solana's own public endpoint (`api.mainnet-beta.solana.com`) answers servers but returns HTTP 403 "Access forbidden" to unrecognised browser origins, PublicNode and rpcnode.dev block indexed token-account calls keyless, OnFinality's shared quota is exhausted, and Ankr/dRPC/Tatum gate these methods behind keys or paid plans. Pocket is decentralised and some of its nodes run without account secondary indexes, so it gets two attempts before the chain moves on; a provider only counts when balance and **both** token programs came back, so Token-2022 holdings are never silently dropped. The provider that answered is printed next to the numbers. Holdings are aggregated by mint, priced where this snapshot maps the mint, and reported as what share of priced value sits behind Thin or Brittle exit doors — while listing unpriced mints honestly instead of calling them worthless.
 3. **Verification is one click away**: every signal and pool links to Solana Explorer and GeckoTerminal, so a judge can check any claim on-chain in seconds.
 
-Safety posture: public addresses only. No wallet connection, no signing, no transaction has ever been sent by this app, no seed phrase or private key is requested anywhere, and the bundled example account is the deepest Orca SOL/USDC pool in the snapshot — a public pool account, not a person's wallet. If the public RPC refuses a visitor's browser, the example falls back to a clearly labelled captured read (`data/example-wallet.json`); arbitrary addresses get an honest error, never invented balances.
+Safety posture: public addresses only. No wallet connection, no signing, no transaction has ever been sent by this app, no seed phrase or private key is requested anywhere, and the bundled example account is the deepest Orca SOL/USDC pool in the snapshot — a public pool account, not a person's wallet. If every keyless provider refuses a visitor's browser, the example falls back to a clearly labelled captured read (`data/example-wallet.json`); arbitrary addresses get an honest error, never invented balances.
 
 ---
 
@@ -119,6 +119,7 @@ Bands: Deep <35, Working 35–54, Thin 55–74, Brittle ≥75. Fragility describ
 - Narrative categories are global CoinGecko categories; Solana breadth is computed separately. The UI labels the difference.
 - The new-pool funnel is one snapshot of the birth ward, not cohort survival analysis.
 - Wallet values use snapshot prices for mapped mints only; coverage limits are printed next to the numbers.
+- Keyless public RPC is shared infrastructure with no SLA: nodes rotate, indexes come and go, and rate limits bite. The fallback chain and the labelled example read exist for exactly that; a production version would use a dedicated RPC key held server-side.
 - One snapshot cannot show reserve *changes* over time; the fetcher is built to be re-run, and diffing snapshots is the obvious next chapter.
 
 ## Architecture
