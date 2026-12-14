@@ -4,13 +4,13 @@
 
 Dashboards give you 500 numbers. Tidepool tells you **where the water is**: which Solana pools drained under heavy volume, which ones are being stirred far beyond their depth, whether the market is really moving or three large tokens are leaning on the scale, how narratives are rotating — and then it publishes the daily brief, thread, card and data files for you.
 
-> **Live demo:** https://news020702.github.io/tidepool-signal-desk/ · **Video demo (≤3 min):** _coming before the 15 December 2026 deadline_
+> **Live demo:** https://news020702.github.io/tidepool-signal-desk/ · **Video demo (≤3 min):** _recorded from the 14 December 2026 snapshot; link added on submission_
 >
 > Built from scratch during the Superteam **Long Tail: Analytics, Data & Media with CoinGecko Data** hackathon (build window 1–15 December 2026; this project started **11 December 2026**). Original code and design, developed with AI assistance; the submission is owned and operated by a real person. Every number in the demo comes from one timestamped, keyless API snapshot committed in this repo — nothing is fabricated, and there is no API key anywhere in this codebase.
 
 ![Tidepool Signal Desk](screenshots/01-hero.png)
 
-**Today's snapshot, as an example of what the desk finds** (11 Dec 2026, 05:31 UTC): only **10.1%** of tracked Solana tokens rose in 24h while SOL fell 5.06%; a PumpSwap pool traded **$40.54M in a day and now reports $0.30 of reserve**; a SOL/USDC pool on Humidifi turned its entire reserve over **329.7 times in 24 hours**; Orca holds 31.7% of sampled DEX reserve while PumpSwap churns 79× a day. Each of those is a ranked signal with an evidence drawer, not a cell in a table.
+**Today's snapshot, as an example of what the desk finds** (14 Dec 2026, 02:10 UTC): only **21.5%** of tracked Solana tokens rose in 24h while SOL fell 0.76%; a PumpSwap pool (USQR / SOL) traded **$29.65M in a day and now reports $0.05 of reserve**; another (XPAY / SOL) turned its entire reserve over **116.4 times in 24 hours**; Orca holds 31.5% of sampled DEX reserve while PumpSwap churns 31.6× a day. The refresh also caught an upstream pricing anomaly — a pool reporting $66.55M of reserve against $268k FDV — which the builder now flags and excludes from reserve totals instead of presenting as depth. Each of those is a ranked signal with an evidence drawer, not a cell in a table.
 
 ---
 
@@ -46,7 +46,7 @@ node scripts/make-samples.mjs
 | --- | --- |
 | **01 · Signal Queue** | What actually happened today, ranked — vanishing liquidity, turnover stress, breadth breaks, whiplash, narrative rotation, the birth rate — each with raw evidence, score components and on-chain verification links. |
 | **02 · Liquidity Weather Map** | Every sampled pool plotted by reserve against 24h turnover (log/log), bubble = volume, colour = fragility, plus per-DEX reserve share vs. churn. Depth and activity are not the same address. |
-| **03 · Pool Fragility** | A 0–100 market-structure score for all 185 pools: reserve depth, turnover stress, age, trader breadth, price whiplash. Log scales, hard caps, every component openable per pool. Never a safety or scam verdict. |
+| **03 · Pool Fragility** | A 0–100 market-structure score for all 195 pools: reserve depth, turnover stress, age, trader breadth, price whiplash. Log scales, hard caps, every component openable per pool. Never a safety or scam verdict. |
 | **04 · Breadth & Narrative Weather** | 1h/24h/7d advancers, median and IQR returns, market-cap-weighted moves, the full return distribution, and global category rotation (AI, AI Agents, DePIN, Payments, RWA, DeFi, Solana Meme, Gaming, Liquid Staking, Infrastructure). |
 | **05 · The Birth Ward** | The newest pools staged by whether a real market has formed yet — median new-pool reserve was $1.3k in the bundled snapshot. |
 | **06 · Wallet Lens** | Paste any public Solana address; read it live through a keyless RPC/holdings fallback chain and map its mints to snapshot pools to see which exit doors are deep, thin or missing. Read-only, no connect, no signing. |
@@ -59,7 +59,7 @@ node scripts/make-samples.mjs
 
 ![Media Studio](screenshots/06-media-studio.png)
 
-More screenshots, including Pool Fragility and Wallet Lens, are in [`screenshots/`](screenshots/). Real generated output for the bundled snapshot is in [`samples/`](samples/) — start with [`samples/daily-brief-2026-12-11.md`](samples/daily-brief-2026-12-11.md).
+More screenshots, including Pool Fragility and Wallet Lens, are in [`screenshots/`](screenshots/). Real generated output for the bundled snapshot is in [`samples/`](samples/) — start with [`samples/daily-brief-2026-12-14.md`](samples/daily-brief-2026-12-14.md).
 
 ---
 
@@ -75,7 +75,7 @@ CoinGecko is the market brain of the product, and GeckoTerminal (CoinGecko's on-
 
 **GeckoTerminal API** (`api.geckoterminal.com/api/v2`, network `solana`)
 
-- `GET /networks/solana/pools` (top pages, plus `sort=h24_volume_usd_desc`), `/trending_pools`, `/new_pools`, `/dexes`, and `/dexes/{orca,raydium-clmm,meteora,raydium}/pools` — 185 unique pools after de-duplication by address, with reserves, multi-window volume, transactions, unique traders, price changes, pool age, FDV and base/quote mint identity.
+- `GET /networks/solana/pools` (top pages, plus `sort=h24_volume_usd_desc`), `/trending_pools`, `/new_pools`, `/dexes`, and `/dexes/{orca,raydium-clmm,meteora,raydium}/pools` — 195 unique pools after de-duplication by address, with reserves, multi-window volume, transactions, unique traders, price changes, pool age, FDV and base/quote mint identity.
 - The keyless API only sorts pools by 24h volume or transaction count (a reserve sort returns 400 — we asked), so the deep end of the market is sampled per major DEX and labelled as a structured sample everywhere it appears.
 - Mint addresses are the identity key; CoinGecko coin IDs from pool metadata are used for enrichment and verification links, never symbol matching.
 
@@ -87,7 +87,7 @@ Attribution — **Data by CoinGecko API** — appears in the hero, on every data
 
 Solana is not a logo on this project; it is the subject, the data and a live integration.
 
-1. **Solana on-chain market structure** is the entire analytics layer: 185 Solana DEX pools across 10 venues (Orca, Raydium, Raydium CLMM, Meteora, PumpSwap, Pump.fun and others), their reserves, turnover, trader counts, ages and fragility, plus the new-pool birth funnel that only makes sense on a chain where pools are born every minute.
+1. **Solana on-chain market structure** is the entire analytics layer: 195 Solana DEX pools across 11 venues (Orca, Raydium, Raydium CLMM, Meteora, PumpSwap, Pump.fun and others), their reserves, turnover, trader counts, ages and fragility, plus the new-pool birth funnel that only makes sense on a chain where pools are born every minute.
 2. **Wallet Lens reads Solana mainnet live**, keyless, through a provider fallback chain (`src/wallet.mjs`): Pocket Network public RPC first — `getSlot`, `getBalance`, and `getTokenAccountsByOwner` for both the SPL Token and Token-2022 programs — then Jupiter lite holdings (native balance plus every token account, with the slot read from a light public RPC), then two more public RPCs. The chain exists because we measured the alternative: Solana's own public endpoint (`api.mainnet-beta.solana.com`) answers servers but returns HTTP 403 "Access forbidden" to unrecognised browser origins, PublicNode and rpcnode.dev block indexed token-account calls keyless, OnFinality's shared quota is exhausted, and Ankr/dRPC/Tatum gate these methods behind keys or paid plans. Pocket is decentralised and some of its nodes run without account secondary indexes, so it gets two attempts before the chain moves on; a provider only counts when balance and **both** token programs came back, so Token-2022 holdings are never silently dropped. The provider that answered is printed next to the numbers. Holdings are aggregated by mint, priced where this snapshot maps the mint, and reported as what share of priced value sits behind Thin or Brittle exit doors — while listing unpriced mints honestly instead of calling them worthless.
 3. **Verification is one click away**: every signal and pool links to Solana Explorer and GeckoTerminal, so a judge can check any claim on-chain in seconds.
 
@@ -120,6 +120,7 @@ Bands: Deep <35, Working 35–54, Thin 55–74, Brittle ≥75. Fragility describ
 - The new-pool funnel is one snapshot of the birth ward, not cohort survival analysis.
 - Wallet values use snapshot prices for mapped mints only; coverage limits are printed next to the numbers.
 - Keyless public RPC is shared infrastructure with no SLA: nodes rotate, indexes come and go, and rate limits bite. The fallback chain and the labelled example read exist for exactly that; a production version would use a dedicated RPC key held server-side.
+- Reserve sanity guard: a pool reporting reserve above 20× its base token's FDV is flagged as an upstream pricing anomaly and excluded from reserve totals, DEX shares and deepest-pool picks (volume still counts). Two pools tripped it in the 14 Dec snapshot.
 - One snapshot cannot show reserve *changes* over time; the fetcher is built to be re-run, and diffing snapshots is the obvious next chapter.
 
 ## Architecture

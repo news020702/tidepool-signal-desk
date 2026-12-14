@@ -1,0 +1,39 @@
+— Post 1 —
+Solana liquidity, read like weather. 🌊
+
+Ebb tide: the index is calmer than the typical token.
+
+SOL -0.76% in 24h, but only 21.5% of tracked Solana tokens rose. The median token: -0.59%. A thread on where the water actually is 🧵
+
+— Post 2 —
+1/ USQR / SOL on PumpSwap traded $29.65M in 24h. The pool now reports $0.05 of reserve.
+
+24h volume: $29.65M · Reserve at snapshot: $0.05 · Unique traders 24h: 2,033
+
+— Post 3 —
+2/ QEPE / SOL on PumpSwap traded $17.46M in 24h. The pool now reports $16 of reserve.
+
+24h volume: $17.46M · Reserve at snapshot: $16 · Unique traders 24h: 1,980
+
+— Post 4 —
+3/ Only 21.5% of Solana tokens rose in 24h — the median token did -0.59%, SOL did -0.76%.
+
+Universe: 205 non-stable Solana tokens · Advancers / decliners: 44 / 124 · Median 24h: -0.59%
+
+— Post 5 —
+4/ AI Agents is weathering the day best (1.23%); RWA is the cold front (-42.96%).
+
+AI Agents: 1.23% · $162.39M volume · 6.94% turnover · Gaming: 1.18% · $227.86M volume · 9.26% turnover · DeFi: 0.61% · $2201.60M volume · 4.43% turnover
+
+— Post 6 —
+5/ XPAY / SOL on PumpSwap turned its entire reserve over 116.4 times in 24 hours.
+
+Turnover 24h: 116.40× reserve · 24h volume: $5.63M · Reserve: $48.4k
+
+— Post 7 —
+The map matters as much as the moves: Orca holds 31.5% of sampled DEX reserve ($31.96M), while the fastest water churns elsewhere. Depth and activity are not the same address.
+
+— Post 8 —
+Every number here is a timestamped snapshot (Mon, 14 Dec 2026 02:10:09 UTC), scored in the open with capped, log-scale components. Fragility ≠ scam label. Not financial advice.
+
+Data by CoinGecko API · pools via GeckoTerminal

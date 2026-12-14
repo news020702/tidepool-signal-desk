@@ -1,9 +1,9 @@
 {
   "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
   "label": "Example public account — SOL / USDC on Orca, the deepest pool in this snapshot. Not a personal wallet.",
-  "captured_at": "2026-12-11T05:37:40.183Z",
+  "captured_at": "2026-12-14T02:11:16.620Z",
   "rpc": "https://api.mainnet-beta.solana.com",
-  "slot": 480087466,
+  "slot": 481237722,
   "lamports": 10756226109,
   "accounts": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-      "amount": 1641618.915932,
+      "amount": 1955654.67906,
       "decimals": 6
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "mint": "EGMc4ZTV5jedzDXUpsgXwW8qPRgXzqL4zZRqsN82srho",
-      "amount": 215582388677109.9,
+      "amount": 215670256303728.9,
       "decimals": 2
     },
     {
@@ -178,7 +178,7 @@
     },
     {
       "mint": "So11111111111111111111111111111111111111112",
-      "amount": 215851.233888772,
+      "amount": 212886.10921127,
       "decimals": 9
     },
     {

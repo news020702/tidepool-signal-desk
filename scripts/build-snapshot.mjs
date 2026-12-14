@@ -231,18 +231,27 @@ function fragility(p) {
   };
 }
 
-const pools = [...poolMap.values()].map((p) => ({ ...p, fragility: fragility(p) }))
+/* Reserve sanity guard: a pool cannot credibly hold many times its base
+   token's fully diluted value — when GeckoTerminal reports that (a stale
+   or manipulated quote price), the reserve figure is an upstream pricing
+   anomaly, not depth. Flag it, keep the pool visible, but exclude its
+   reserve from totals, DEX geography, deepest-pool and funded signals.
+   Observed 14 Dec 2026: PUNCH / STONK reported $66.55M reserve against
+   $268k FDV (248x); every other sampled pool was under 2x. */
+const reserveAnomaly = (p) => p.fdv_usd > 0 && p.reserve_usd > 20 * p.fdv_usd;
+const pools = [...poolMap.values()].map((p) => ({ ...p, reserve_anomaly: reserveAnomaly(p), fragility: fragility(p) }))
   .sort((a, b) => (b.volume.h24 || 0) - (a.volume.h24 || 0));
+const sanePools = pools.filter((p) => !p.reserve_anomaly);
 
 /* DEX weather, sampled pools only — labelled as a sample everywhere. */
 const dexAgg = new Map();
 for (const p of pools) {
   const d = dexAgg.get(p.dex) || { dex: p.dex, name: p.dex_name, pools: 0, reserve_usd: 0, volume_24h: 0, traders_24h: 0, fragile: 0 };
-  d.pools += 1; d.reserve_usd += p.reserve_usd; d.volume_24h += p.volume.h24 || 0;
+  d.pools += 1; d.reserve_usd += p.reserve_anomaly ? 0 : p.reserve_usd; d.volume_24h += p.volume.h24 || 0;
   d.traders_24h += p.tx_24h.traders || 0; if (p.fragility.score >= 55) d.fragile += 1;
   dexAgg.set(p.dex, d);
 }
-const totalReserve = pools.reduce((s, p) => s + p.reserve_usd, 0);
+const totalReserve = sanePools.reduce((s, p) => s + p.reserve_usd, 0);
 const totalVolume = pools.reduce((s, p) => s + (p.volume.h24 || 0), 0);
 const dexes = [...dexAgg.values()].map((d) => ({
   ...d,
@@ -273,7 +282,7 @@ const funnel = {
 
 /* Token index for Wallet Lens: mint → best-known price and the deepest
    sampled pool that trades it. Mint is the key, never the symbol. */
-for (const p of pools) {
+for (const p of sanePools) {
   for (const [side, price] of [[p.base, p.base_price_usd], [p.quote, p.quote_price_usd]]) {
     if (!side?.mint) continue;
     const t = tokenMap.get(side.mint) || { mint: side.mint, symbol: side.symbol, name: side.name, coingecko_id: side.coingecko_id };
@@ -398,7 +407,7 @@ for (const p of pools.filter((p) => p.reserve_usd >= 25_000 && p.fragility.turno
 }
 
 // 7. Young pool that actually caught liquidity.
-for (const p of pools.filter((p) => p.age_hours !== null && p.age_hours < 24 * 7 && p.reserve_usd >= 100_000)
+for (const p of sanePools.filter((p) => p.age_hours !== null && p.age_hours < 24 * 7 && p.reserve_usd >= 100_000)
   .sort((a, b) => b.reserve_usd - a.reserve_usd).slice(0, 2)) {
   add({
     type: "New and funded", tone: "calm", pool: p.address,
@@ -435,7 +444,7 @@ for (const p of pools.filter((p) => p.reserve_usd >= 50_000 && Math.abs(p.price_
 signals.sort((a, b) => b.score - a.score);
 signals.forEach((s, i) => { s.rank = i + 1; });
 
-const deepest = [...pools].sort((a, b) => b.reserve_usd - a.reserve_usd)[0];
+const deepest = [...sanePools].sort((a, b) => b.reserve_usd - a.reserve_usd)[0];
 
 const snapshot = {
   meta: {
@@ -456,6 +465,7 @@ const snapshot = {
       "The keyless GeckoTerminal API sorts pools only by 24h volume or transaction count, so depth was sampled per DEX.",
       "Narrative categories are global CoinGecko categories; Solana breadth is computed separately from the Solana-ecosystem token set.",
       "Fragility describes market structure at snapshot time. It is not a safety rating and not financial advice.",
+      "Reserve sanity guard: pools reporting reserve above 20x their base token FDV are flagged as upstream pricing anomalies and excluded from reserve totals, DEX shares and deepest-pool picks (their volume still counts).",
     ],
   },
   global: {
